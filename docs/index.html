@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Harrison Rae | Selected Photographs</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    padding: 17px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.site-title {
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    text-decoration: none;
+    color: #222;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: #222;
+    text-decoration: none;
+}
+
+
+
+.about-window {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 400px;
+    max-width: 90vw;
+    padding: 35px;
+
+    background: white;
+    border: 1px solid #222;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+
+    z-index: 100;
+}
+
+.about-window.active {
+    display: block;
+}
+
+.about-window h2 {
+    font-size: 20px;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+.about-window p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.close-about {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+
+
+nav a:hover {
+    opacity: 0.5;
+}
+
+/* GALLERY */
+
+.gallery-container {
+    width: 100%;
+    margin-top: 195px;
+    position: relative;
+}
+
+.gallery {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 0 3%;
+    scrollbar-width: none;
+}
+
+.gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.photo {
+    flex: 0 0 31vw;
+    height: 31vw;
+    max-width: 500px;
+    max-height: 500px;
+    min-width: 280px;
+    min-height: 280px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.photo:hover img {
+    opacity: 0.85;
+}
+
+/* GALLERY ARROWS */
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(30, 45, 65, 0.75);
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.arrow:hover {
+    background: rgba(30, 45, 65, 1);
+}
+
+.arrow-left {
+    left: 5%;
+}
+
+.arrow-right {
+    right: 5%;
+}
+
+/* FULLSCREEN IMAGE */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 88vh;
+    object-fit: contain;
+}
+
+.close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    padding: 20px;
+}
+
+.lightbox-prev {
+    left: 15px;
+}
+
+.lightbox-next {
+    right: 15px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .site-title {
+        font-size: 19px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 15px;
+    }
+
+    .gallery-container {
+        margin-top: 150px;
+    }
+
+    .photo {
+        flex: 0 0 78vw;
+        height: 78vw;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    .gallery {
+        gap: 14px;
+        padding: 0 5%;
+    }
+
+    .arrow {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="#" class="site-title">
+        Harrison Rae | Selected Photographs
+    </a>
+
+<nav>
+    <a href="https://www.harrisonrae.webflow.io">Back to Website</a>
+    <a href="#" onclick="openAbout(event)">About</a>
+</nav>
+<div class="about-window" id="aboutWindow">
+
+    <button class="close-about" onclick="closeAbout()">
+        &times;
+    </button>
+
+    <h2>About</h2>
+
+    <p>
+        <em>Along the Esplanade</em> continues a body of work considering Dharawal country and its beaches as sites of dispossession and ongoing White Nationalism in Australia. 
+    </p>
+
+</div>
+
+</header>
+
+
+<!-- PHOTOGRAPH GALLERY -->
+
+<div class="gallery-container" id="photos">
+
+    <button class="arrow arrow-left" onclick="scrollGallery(-1)">
+        &#8592;
+    </button>
+
+    <div class="gallery" id="gallery">
+
+        <div class="photo">
+            <img src="images/original_b11adef803aa11f33a8ff9853f982e2d.jpg" alt="Photograph 1"
+            onclick="openLightbox(0)">
+        </div>
+
+        <div class="photo">
+            <img src="images/chain.jpg" alt="Photograph 2"
+            onclick="openLightbox(1)">
+        </div>
+
+        <div class="photo">
+            <img src="images/church.jpeg" alt="Photograph 3"
+            onclick="openLightbox(2)">
+        </div>
+
+        <div class="photo">
+            <img src="images/sleeper.jpeg" alt="Photograph 4"
+            onclick="openLightbox(3)">
+        </div>
+
+        <div class="photo">
+            <img src="images/man.jpeg" alt="Photograph 5"
+            onclick="openLightbox(4)">
+        </div>
+
+        <div class="photo">
+            <img src="images/moths.jpg" alt="Photograph 6"
+            onclick="openLightbox(5)">
+        </div>
+
+        <div class="photo">
+            <img src="images/bed.jpg" alt="Photograph 7"
+            onclick="openLightbox(6)">
+        </div>
+
+    </div>
+
+    <button class="arrow arrow-right" onclick="scrollGallery(1)">
+        &#8594;
+    </button>
+
+</div>
+
+
+<!-- FULLSCREEN IMAGE VIEWER -->
+
+<div class="lightbox" id="lightbox">
+
+    <button class="close" onclick="closeLightbox()">
+        &times;
+    </button>
+
+    <button class="lightbox-arrow lightbox-prev"
+    onclick="changeImage(-1)">
+        &#8592;
+    </button>
+
+    <img id="lightbox-image" src="" alt="Full size photograph">
+
+    <button class="lightbox-arrow lightbox-next"
+    onclick="changeImage(1)">
+        &#8594;
+    </button>
+
+</div>
+
+
+<script>
+
+/* GALLERY SCROLLING */
+
+function scrollGallery(direction) {
+
+    const gallery = document.getElementById("gallery");
+
+    const photo = gallery.querySelector(".photo");
+
+    const amount = photo.offsetWidth + 22;
+
+    gallery.scrollBy({
+        left: direction * amount,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* LIGHTBOX */
+
+const photos = document.querySelectorAll(".photo img");
+
+let currentImage = 0;
+
+function openLightbox(index) {
+
+    currentImage = index;
+
+    updateLightbox();
+
+    document.getElementById("lightbox")
+    .classList.add("active");
+
+}
+
+function closeLightbox() {
+
+    document.getElementById("lightbox")
+    .classList.remove("active");
+
+}
+
+function updateLightbox() {
+
+    document.getElementById("lightbox-image").src =
+    photos[currentImage].src;
+
+}
+
+function changeImage(direction) {
+
+    currentImage += direction;
+
+    if (currentImage < 0) {
+        currentImage = photos.length - 1;
+    }
+
+    if (currentImage >= photos.length) {
+        currentImage = 0;
+    }
+
+    updateLightbox();
+
+}
+
+
+/* KEYBOARD NAVIGATION */
+
+document.addEventListener("keydown", function(event) {
+
+    const lightbox = document.getElementById("lightbox");
+
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+    if (event.key === "ArrowRight") {
+        changeImage(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        changeImage(-1);
+    }
+
+});
+
+</script>
+
+</body>
+</html>
