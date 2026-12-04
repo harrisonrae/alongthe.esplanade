@@ -327,7 +327,7 @@ nav a:hover {
     <div class="gallery" id="gallery">
 
         <div class="photo">
-            <img src="images/original_b11adef803aa11f33a8ff9853f982e2d.jpg" alt="Photograph 1"
+            <img src="images/goat.jpg" alt="Photograph 1"
             onclick="openLightbox(0)">
         </div>
 
@@ -357,7 +357,7 @@ nav a:hover {
         </div>
 
         <div class="photo">
-            <img src="images/bed.jpg" alt="Photograph 7"
+            <img src="images/kneel.jpeg" alt="Photograph 7"
             onclick="openLightbox(6)">
         </div>
 
@@ -458,6 +458,15 @@ function changeImage(direction) {
 
     updateLightbox();
 
+}
+
+function openAbout(event) {
+    event.preventDefault();
+    document.getElementById("aboutWindow").classList.add("active");
+}
+
+function closeAbout() {
+    document.getElementById("aboutWindow").classList.remove("active");
 }
 
 
